@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot generated cache
+.godot/
+
+# C# generated files
+.mono/
+
+# macOS
+.DS_Store
+
+# Local environment variables
+.env
+
+# Exported builds
+/builds/
