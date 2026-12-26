@@ -1,0 +1,202 @@
+[
+  {
+    "id": "weather_weather",
+    "hanzi": "天气",
+    "pinyin": "tiānqì",
+    "meaning": "weather",
+    "category": "weather",
+    "level": 1,
+    "example": "今天天气很好。",
+    "translation": "The weather is nice today."
+  },
+  {
+    "id": "weather_sunny",
+    "hanzi": "晴天",
+    "pinyin": "qíngtiān",
+    "meaning": "sunny weather",
+    "category": "weather",
+    "level": 1,
+    "example": "今天是晴天。",
+    "translation": "Today is sunny."
+  },
+  {
+    "id": "weather_rain",
+    "hanzi": "下雨",
+    "pinyin": "xiàyǔ",
+    "meaning": "to rain",
+    "category": "weather",
+    "level": 1,
+    "example": "今天下雨了。",
+    "translation": "It rained today."
+  },
+  {
+    "id": "weather_snow",
+    "hanzi": "下雪",
+    "pinyin": "xiàxuě",
+    "meaning": "to snow",
+    "category": "weather",
+    "level": 1,
+    "example": "今天下雪了。",
+    "translation": "It snowed today."
+  },
+  {
+    "id": "weather_hot",
+    "hanzi": "热",
+    "pinyin": "rè",
+    "meaning": "hot",
+    "category": "temperature",
+    "level": 1,
+    "example": "今天很热。",
+    "translation": "It is hot today."
+  },
+  {
+    "id": "weather_cold",
+    "hanzi": "冷",
+    "pinyin": "lěng",
+    "meaning": "cold",
+    "category": "temperature",
+    "level": 1,
+    "example": "今天很冷。",
+    "translation": "It is cold today."
+  },
+  {
+    "id": "time_today",
+    "hanzi": "今天",
+    "pinyin": "jīntiān",
+    "meaning": "today",
+    "category": "time",
+    "level": 1,
+    "example": "今天是星期一。",
+    "translation": "Today is Monday."
+  },
+  {
+    "id": "time_tomorrow",
+    "hanzi": "明天",
+    "pinyin": "míngtiān",
+    "meaning": "tomorrow",
+    "category": "time",
+    "level": 1,
+    "example": "明天是星期二。",
+    "translation": "Tomorrow is Tuesday."
+  },
+  {
+    "id": "time_now",
+    "hanzi": "现在",
+    "pinyin": "xiànzài",
+    "meaning": "now",
+    "category": "time",
+    "level": 1,
+    "example": "现在是三点。",
+    "translation": "It is three o'clock now."
+  },
+  {
+    "id": "time_oclock",
+    "hanzi": "点",
+    "pinyin": "diǎn",
+    "meaning": "o'clock",
+    "category": "time",
+    "level": 1,
+    "example": "现在是两点。",
+    "translation": "It is two o'clock now."
+  },
+  {
+    "id": "time_minute",
+    "hanzi": "分钟",
+    "pinyin": "fēnzhōng",
+    "meaning": "minute",
+    "category": "time",
+    "level": 1,
+    "example": "请等五分钟。",
+    "translation": "Please wait five minutes."
+  },
+  {
+    "id": "time_morning",
+    "hanzi": "早上",
+    "pinyin": "zǎoshang",
+    "meaning": "morning",
+    "category": "time",
+    "level": 1,
+    "example": "我早上喝茶。",
+    "translation": "I drink tea in the morning."
+  },
+  {
+    "id": "time_afternoon",
+    "hanzi": "下午",
+    "pinyin": "xiàwǔ",
+    "meaning": "afternoon",
+    "category": "time",
+    "level": 1,
+    "example": "下午见。",
+    "translation": "See you in the afternoon."
+  },
+  {
+    "id": "time_evening",
+    "hanzi": "晚上",
+    "pinyin": "wǎnshang",
+    "meaning": "evening",
+    "category": "time",
+    "level": 1,
+    "example": "晚上我看书。",
+    "translation": "I read in the evening."
+  },
+  {
+    "id": "time_three",
+    "hanzi": "三点",
+    "pinyin": "sān diǎn",
+    "meaning": "three o'clock",
+    "category": "time",
+    "level": 1,
+    "example": "现在是三点。",
+    "translation": "It is three o'clock now."
+  },
+  {
+    "id": "time_four",
+    "hanzi": "四点",
+    "pinyin": "sì diǎn",
+    "meaning": "four o'clock",
+    "category": "time",
+    "level": 1,
+    "example": "现在是四点。",
+    "translation": "It is four o'clock now."
+  },
+  {
+    "id": "time_five",
+    "hanzi": "五点",
+    "pinyin": "wǔ diǎn",
+    "meaning": "five o'clock",
+    "category": "time",
+    "level": 1,
+    "example": "现在是五点。",
+    "translation": "It is five o'clock now."
+  },
+  {
+    "id": "time_seven",
+    "hanzi": "七点",
+    "pinyin": "qī diǎn",
+    "meaning": "seven o'clock",
+    "category": "time",
+    "level": 1,
+    "example": "现在是七点。",
+    "translation": "It is seven o'clock now."
+  },
+  {
+    "id": "time_eight",
+    "hanzi": "八点",
+    "pinyin": "bā diǎn",
+    "meaning": "eight o'clock",
+    "category": "time",
+    "level": 1,
+    "example": "现在是八点。",
+    "translation": "It is eight o'clock now."
+  },
+  {
+    "id": "time_nine",
+    "hanzi": "九点",
+    "pinyin": "jiǔ diǎn",
+    "meaning": "nine o'clock",
+    "category": "time",
+    "level": 1,
+    "example": "现在是九点。",
+    "translation": "It is nine o'clock now."
+  }
+]

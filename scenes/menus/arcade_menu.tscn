@@ -1,0 +1,85 @@
+[gd_scene load_steps=2 format=3 uid="uid://klnv7ntjp0xl"]
+
+[ext_resource type="Script" uid="uid://cp5p1w6jcvmni" path="res://scripts/menus/arcade_menu.gd" id="1_0vmkv"]
+
+[node name="ArcadeMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0vmkv")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.972549, 0.9411765, 0.89411765, 1)
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="ArcadeTitle" type="Label" parent="MainLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.39607844, 0.3254902, 0.27450982, 1)
+theme_override_font_sizes/font_size = 56
+text = "中文小游戏 | Chinese Arcade"
+horizontal_alignment = 1
+
+[node name="GameGrid" type="GridContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="PageControls" type="HBoxContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="PreviousButton" type="Button" parent="MainLayout/PageControls"]
+custom_minimum_size = Vector2(45, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "←"
+
+[node name="PageLabel" type="Label" parent="MainLayout/PageControls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39607844, 0.3254902, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "1/1"
+
+[node name="NextButton" type="Button" parent="MainLayout/PageControls"]
+custom_minimum_size = Vector2(45, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "→"
+
+[node name="BackButton" type="Button" parent="."]
+custom_minimum_size = Vector2(130, 45)
+layout_mode = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 170.0
+offset_bottom = 85.0
+size_flags_horizontal = 0
+text = "← Main Menu"
