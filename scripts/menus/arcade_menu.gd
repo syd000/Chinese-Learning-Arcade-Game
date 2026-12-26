@@ -38,6 +38,12 @@ const GAMES = [
 	{
 		"title": "06. Coming Soon",
 		"description": "更多游戏即将到来",
+		"scene": "res://scenes/minigames/minigame_template.tscn",
+		"image": ""
+	},
+	{
+		"title": "07. Coming Soon",
+		"description": "更多游戏即将到来",
 		"scene": "",
 		"image": ""
 	}

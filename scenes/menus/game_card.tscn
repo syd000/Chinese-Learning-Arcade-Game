@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bxjdql2mvyegg"]
+[gd_scene load_steps=3 format=3 uid="uid://bxjdql2mvyegg"]
 
 [ext_resource type="Script" uid="uid://cxk16ajc64y10" path="res://scripts/menus/game_card.gd" id="1_fb47u"]
+[ext_resource type="Texture2D" uid="uid://bb507jh2i8ywo" path="res://assets/sprites/icon.svg" id="2_nvig2"]
 
 [node name="GameCard" type="PanelContainer"]
 custom_minimum_size = Vector2(300, 190)
@@ -16,12 +17,15 @@ script = ExtResource("1_fb47u")
 [node name="CardContent" type="VBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 2
 
 [node name="Preview" type="TextureRect" parent="CardContent"]
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 mouse_filter = 2
+texture = ExtResource("2_nvig2")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="GameTitle" type="Label" parent="CardContent"]
 layout_mode = 2

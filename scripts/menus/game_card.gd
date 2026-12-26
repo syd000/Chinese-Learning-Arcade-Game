@@ -52,6 +52,7 @@ const GAMES = [
 
 func _ready():
 	GameColors.apply_ui(self)
+	GameColors.style_card(self)
 
 	mouse_entered.connect(on_hover)
 	mouse_exited.connect(on_unhover)
@@ -76,11 +77,13 @@ func set_game(title, description, path, image = null):
 
 
 func on_hover():
+	GameColors.card_hover(self)
 	var tween = create_tween()
 	tween.tween_property(self, "scale", Vector2(1.04, 1.04), 0.12)
 
 
 func on_unhover():
+	GameColors.card_unhover(self)
 	var tween = create_tween()
 	tween.tween_property(self, "scale", Vector2.ONE, 0.12)
 

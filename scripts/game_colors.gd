@@ -137,23 +137,18 @@ func style_label(label: Label):
 
 # CARD STYLING
 func style_card(card: PanelContainer):
-
 	card.add_theme_stylebox_override(
 		"panel",
 		make_style(CARD_BACKGROUND, 18, 12)
 	)
 
-
 func card_hover(card: PanelContainer):
-
 	card.add_theme_stylebox_override(
 		"panel",
 		make_style(CARD_HOVER_BACKGROUND, 18, 12)
 	)
 
-
 func card_unhover(card: PanelContainer):
-
 	card.add_theme_stylebox_override(
 		"panel",
 		make_style(CARD_BACKGROUND, 18, 12)
@@ -177,21 +172,7 @@ func apply_ui(node: Node):
 	elif node is Label: style_label(node)
 
 	elif node is PanelContainer:
-		if node.name == "GameCard":
-
-			style_card(node)
-
-			var enter = card_hover.bind(node)
-			var exit = card_unhover.bind(node)
-
-			if not node.mouse_entered.is_connected(enter):
-				node.mouse_entered.connect(enter)
-
-			if not node.mouse_exited.is_connected(exit):
-				node.mouse_exited.connect(exit)
-
-		else:
-			style_panel(node)
+		style_panel(node)
 
 	elif node is ColorRect:
 		if node.name == "Background":
