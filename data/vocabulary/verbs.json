@@ -1,0 +1,57 @@
+
+[
+  {
+    "id": "run",
+    "hanzi": "跑",
+    "pinyin": "pǎo",
+    "meaning": "run",
+    "emoji": "🏃",
+    "example": "我跑步。",
+    "translation": "I run."
+  },
+  {
+    "id": "walk",
+    "hanzi": "走",
+    "pinyin": "zǒu",
+    "meaning": "walk",
+    "emoji": "🚶",
+    "example": "我走路。",
+    "translation": "I walk."
+  },
+  {
+    "id": "jump",
+    "hanzi": "跳",
+    "pinyin": "tiào",
+    "meaning": "jump",
+    "emoji": "🦘",
+    "example": "我会跳。",
+    "translation": "I can jump."
+  },
+  {
+    "id": "eat",
+    "hanzi": "吃",
+    "pinyin": "chī",
+    "meaning": "eat",
+    "emoji": "🍚",
+    "example": "我吃米饭。",
+    "translation": "I eat rice."
+  },
+  {
+    "id": "drink",
+    "hanzi": "喝",
+    "pinyin": "hē",
+    "meaning": "drink",
+    "emoji": "🥤",
+    "example": "我喝水。",
+    "translation": "I drink water."
+  },
+  {
+    "id": "sleep",
+    "hanzi": "睡觉",
+    "pinyin": "shuìjiào",
+    "meaning": "sleep",
+    "emoji": "😴",
+    "example": "我要睡觉了。",
+    "translation": "I'm going to sleep."
+  }
+]
