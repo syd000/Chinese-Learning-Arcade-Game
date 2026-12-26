@@ -10,46 +10,6 @@ signal game_selected(scene_path)
 var scene_path = ""
 
 
-const GAMES = [
-	{
-		"title": "01. Weather & Time",
-		"description": "天气、时间和数字",
-		"scene": "res://scenes/minigames/weather_time.tscn",
-		"image": "res://assets/minigames/weather_time.png"
-	},
-	{
-		"title": "02. Simon Says",
-		"description": "动词与动作",
-		"scene": "res://scenes/minigames/simon_says.tscn",
-		"image": ""
-	},
-	{
-		"title": "03. Find the Villager",
-		"description": "方向与问路",
-		"scene": "res://scenes/minigames/find_villager.tscn",
-		"image": ""
-	},
-	{
-		"title": "04. Little Restaurant",
-		"description": "食物与点餐",
-		"scene": "res://scenes/minigames/little_restaurant.tscn",
-		"image": ""
-	},
-	{
-		"title": "05. Market Day",
-		"description": "购物与数字",
-		"scene": "res://scenes/minigames/market_day.tscn",
-		"image": ""
-	},
-	{
-		"title": "06. Coming Soon",
-		"description": "更多游戏即将到来",
-		"scene": "",
-		"image": ""
-	}
-]
-
-
 func _ready():
 	GameColors.apply_ui(self)
 	GameColors.style_card(self)

@@ -1,0 +1,149 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8d7phon4qpe2"]
+
+[ext_resource type="Script" uid="uid://c4kq0bc0sdwfq" path="res://scripts/minigames/simon_says.gd" id="1_oeees"]
+
+[node name="Minigame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oeees")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9647059, 0.92941177, 0.85490197, 1)
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="GameTitle" type="Label" parent="MainLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39607844, 0.3254902, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "Minigame Title
+"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="GameArea" type="CenterContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 495)
+layout_mode = 2
+
+[node name="PlaceholderText" type="Label" parent="MainLayout/GameArea"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39607844, 0.3254902, 0.27450982, 1)
+text = "Your minigame will appear here!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39607844)
+
+[node name="PausePanel" type="PanelContainer" parent="PauseOverlay"]
+custom_minimum_size = Vector2(350, 300)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 300.0
+offset_top = 300.0
+offset_right = -300.0
+offset_bottom = -300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseLayout" type="VBoxContainer" parent="PauseOverlay/PausePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay/PausePanel/PauseLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PAUSE MENU"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/PausePanel/PauseLayout"]
+layout_mode = 2
+text = "Resume"
+
+[node name="HowToPlayButton" type="Button" parent="PauseOverlay/PausePanel/PauseLayout"]
+layout_mode = 2
+text = "How to Play"
+
+[node name="ReturnButton" type="Button" parent="PauseOverlay/PausePanel/PauseLayout"]
+layout_mode = 2
+text = "Return to Arcade"
+
+[node name="InstructionsPanel" type="PanelContainer" parent="PauseOverlay"]
+visible = false
+custom_minimum_size = Vector2(450, 250)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 400.0
+offset_top = 400.0
+offset_right = -400.0
+offset_bottom = -400.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InstructionsLayout" type="VBoxContainer" parent="PauseOverlay/InstructionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="InstructionsTitle" type="Label" parent="PauseOverlay/InstructionsPanel/InstructionsLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "How to Play"
+horizontal_alignment = 1
+
+[node name="InstructionsText" type="Label" parent="PauseOverlay/InstructionsPanel/InstructionsLayout"]
+layout_mode = 2
+text = "Placeholder"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="InstructionsBackButton" type="Button" parent="PauseOverlay/InstructionsPanel/InstructionsLayout"]
+layout_mode = 2
+text = "← Back"
+
+[node name="PauseButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1058.0
+offset_top = 20.5
+offset_right = -26.0
+offset_bottom = -596.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Ⅱ Pause"
