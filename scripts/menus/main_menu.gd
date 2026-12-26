@@ -13,9 +13,11 @@ extends Control
 
 
 func _ready():
+	GameColors.apply_ui(self)
+
 	popup_panel.hide()
 	popup_panel.popup_centered(Vector2i(520, 100))
-	
+
 	play_button.pressed.connect(_on_play_pressed)
 	how_to_play_button.pressed.connect(_on_how_to_play_pressed)
 	credits_button.pressed.connect(_on_credits_pressed)

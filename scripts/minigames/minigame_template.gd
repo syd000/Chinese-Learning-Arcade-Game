@@ -4,14 +4,14 @@ extends Control
 @export var game_title = "Minigame"
 @export_multiline var instructions = "Instructions will go here."
 
-@onready var title_label = $Background/MainLayout/Header/GameTitle
-@onready var placeholder_text = $Background/MainLayout/GameArea/PlaceholderText
+@onready var title_label = $MainLayout/GameTitle
+@onready var placeholder_text = $MainLayout/GameArea/PlaceholderText
 
 @onready var pause_overlay = $PauseOverlay
 @onready var pause_panel = $PauseOverlay/PausePanel
 @onready var instructions_panel = $PauseOverlay/InstructionsPanel
 
-@onready var pause_button = $Background/MainLayout/Header/PauseButton
+@onready var pause_button = $PauseButton
 @onready var resume_button = $PauseOverlay/PausePanel/PauseLayout/ResumeButton
 @onready var how_to_play_button = $PauseOverlay/PausePanel/PauseLayout/HowToPlayButton
 @onready var return_button = $PauseOverlay/PausePanel/PauseLayout/ReturnButton
@@ -20,6 +20,8 @@ extends Control
 
 
 func _ready():
+	GameColors.apply_ui(self)
+
 	pause_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
 
 	title_label.text = game_title

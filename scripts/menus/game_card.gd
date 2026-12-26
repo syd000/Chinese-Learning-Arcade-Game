@@ -51,16 +51,19 @@ const GAMES = [
 
 
 func _ready():
+	GameColors.apply_ui(self)
+
 	mouse_entered.connect(on_hover)
 	mouse_exited.connect(on_unhover)
 
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color("#FFF9EE")
-	style.set_corner_radius_all(18)
-	style.set_content_margin_all(12)
-	add_theme_stylebox_override("panel", style)
-
 	pivot_offset = size / 2
+	
+	#var style = StyleBoxFlat.new()
+	#style.bg_color = Color("#FFF9EE")
+	#style.set_corner_radius_all(18)
+	#style.set_content_margin_all(12)
+	#add_theme_stylebox_override("panel", style)
+
 
 
 func set_game(title, description, path, image = null):

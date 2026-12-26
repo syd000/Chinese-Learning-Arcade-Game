@@ -56,6 +56,8 @@ var current_page = 0
 
 
 func _ready():
+	GameColors.apply_ui(self)
+
 	previous_button.pressed.connect(previous_page)
 	next_button.pressed.connect(next_page)
 	back_button.pressed.connect(return_to_main_menu)
@@ -78,10 +80,16 @@ func show_page():
 		var card = CARD_SCENE.instantiate()
 		game_grid.add_child(card)
 
+		var image = null
+
+		if GAMES[i]["image"] != "":
+			image = load(GAMES[i]["image"])
+
 		card.set_game(
 			GAMES[i]["title"],
 			GAMES[i]["description"],
-			GAMES[i]["scene"]
+			GAMES[i]["scene"],
+			image
 		)
 
 		card.game_selected.connect(open_game)
