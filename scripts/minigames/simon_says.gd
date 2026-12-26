@@ -1,13 +1,14 @@
-
 extends Control
 
 @export var game_title = "Simon Says 动作游戏"
-@export_multiline var instructions = "Watch the Chinese action words appear one by one.\n\nMemorize the sequence, then repeat it using the action buttons.\n\nEach round adds another action. You have three lives. Good luck!"
+@export_multiline var instructions = "Learn the action words first, then watch and repeat the Chinese sequence.\n\nEach round adds another action. You have three lives!"
 
 const VERBS_PATH = "res://data/vocabulary/verbs.json"
 const CHINESE_FONT = preload("res://assets/fonts/NotoSansSC-Regular.ttf")
 const TOTAL_ROUNDS = 6
 const STARTING_LIVES = 3
+const WORD_TIME = 2.0
+const GAP_TIME = 0.7
 
 @onready var title_label = $MainLayout/GameTitle
 @onready var game_area = $MainLayout/GameArea
@@ -31,13 +32,14 @@ var score = 0
 var lives = STARTING_LIVES
 var input_step = 0
 var accepting_input = false
+var study_index = 0
+var meaning_revealed = false
 
 var game_ui
 var progress_label
 var score_label
 var lives_label
 var prompt_label
-var stage_panel
 var stage_icon
 var stage_hanzi
 var stage_detail
@@ -50,6 +52,12 @@ var result_title
 var result_score
 var result_message
 
+var study_panel
+var study_hanzi
+var study_meaning
+var study_example
+var study_button
+
 
 func _ready():
 	GameColors.apply_ui(self)
@@ -58,14 +66,16 @@ func _ready():
 	instructions_text.text = instructions
 	pause_overlay.hide()
 	instructions_panel.hide()
+
 	pause_button.pressed.connect(pause_game)
 	resume_button.pressed.connect(resume_game)
 	how_to_play_button.pressed.connect(show_instructions)
 	return_button.pressed.connect(return_to_arcade)
 	instructions_back_button.pressed.connect(back_to_pause)
+
 	if load_data():
 		create_game_ui()
-		start_game()
+		start_learning()
 
 
 # DATA
@@ -74,14 +84,18 @@ func load_data() -> bool:
 	if not FileAccess.file_exists(VERBS_PATH):
 		push_error("Simon Says: verbs.json not found.")
 		return false
+
 	var file = FileAccess.open(VERBS_PATH, FileAccess.READ)
 	var data = JSON.parse_string(file.get_as_text())
+
 	if not data is Array or data.is_empty():
 		push_error("Simon Says: Invalid verb JSON.")
 		return false
+
 	for action in data:
 		actions.append(action)
 		actions_by_id[action["id"]] = action
+
 	return true
 
 
@@ -97,21 +111,25 @@ func create_game_ui():
 
 	var status = HBoxContainer.new()
 	game_ui.add_child(status)
+
 	progress_label = make_label("Round 1 / 6", 16)
 	status.add_child(progress_label)
+
 	var spacer = Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status.add_child(spacer)
+
 	lives_label = make_label("❤️ ❤️ ❤️", 16)
 	status.add_child(lives_label)
+
 	score_label = make_label("⭐ 0", 16)
 	status.add_child(score_label)
 
-	prompt_label = make_label("Watch the sequence, then repeat it!", 17)
+	prompt_label = make_label("", 17)
 	prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	game_ui.add_child(prompt_label)
 
-	stage_panel = PanelContainer.new()
+	var stage_panel = PanelContainer.new()
 	stage_panel.custom_minimum_size = Vector2(0, 115)
 	stage_panel.add_theme_stylebox_override("panel", GameColors.make_style(GameColors.SAGE, 16, 8))
 	game_ui.add_child(stage_panel)
@@ -121,12 +139,14 @@ func create_game_ui():
 	stage_layout.add_theme_constant_override("separation", 0)
 	stage_panel.add_child(stage_layout)
 
-	stage_icon = make_label("", 34)
+	stage_icon = make_label("", 30)
 	stage_icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stage_layout.add_child(stage_icon)
-	stage_hanzi = make_label("", 38, true)
+
+	stage_hanzi = make_label("", 42, true)
 	stage_hanzi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stage_layout.add_child(stage_hanzi)
+
 	stage_detail = make_label("", 13)
 	stage_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stage_layout.add_child(stage_detail)
@@ -141,8 +161,8 @@ func create_game_ui():
 	for action in actions:
 		var card = Button.new()
 		card.custom_minimum_size = Vector2(155, 62)
-		card.text = action["emoji"] + "\n" + action["hanzi"]
-		card.add_theme_font_size_override("font_size", 21)
+		card.text = action["hanzi"]
+		card.add_theme_font_size_override("font_size", 27)
 		card.add_theme_font_override("font", CHINESE_FONT)
 		GameColors.style_button(card)
 		card.pressed.connect(_on_action_pressed.bind(action["id"]))
@@ -173,6 +193,42 @@ func create_game_ui():
 	next_button.pressed.connect(start_next_round)
 	controls.add_child(next_button)
 
+	# LEARNING SCREEN
+	study_panel = VBoxContainer.new()
+	study_panel.custom_minimum_size = Vector2(600, 280)
+	study_panel.alignment = BoxContainer.ALIGNMENT_CENTER
+	study_panel.add_theme_constant_override("separation", 12)
+	game_area.add_child(study_panel)
+
+	var study_title = make_label("Learn the Actions 动作", 24)
+	study_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	study_panel.add_child(study_title)
+
+	var study_instruction = make_label("Look at each word. Try to guess its meaning first!", 15)
+	study_instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	study_panel.add_child(study_instruction)
+
+	study_hanzi = make_label("", 52, true)
+	study_hanzi.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	study_panel.add_child(study_hanzi)
+
+	study_meaning = make_label("", 20)
+	study_meaning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	study_panel.add_child(study_meaning)
+
+	study_example = make_label("", 15)
+	study_example.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	study_example.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	study_panel.add_child(study_example)
+
+	study_button = Button.new()
+	study_button.text = "Reveal Meaning"
+	study_button.custom_minimum_size = Vector2(190, 42)
+	GameColors.style_button(study_button)
+	study_button.pressed.connect(_on_study_button_pressed)
+	study_panel.add_child(study_button)
+
+	# RESULTS
 	end_panel = VBoxContainer.new()
 	end_panel.custom_minimum_size = Vector2(600, 280)
 	end_panel.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -192,13 +248,15 @@ func create_game_ui():
 	end_panel.add_child(result_message)
 
 	var replay_game_button = Button.new()
-	replay_game_button.text = "Play Again ↻"
+	replay_game_button.text = "Study Again ↻"
 	replay_game_button.custom_minimum_size = Vector2(180, 40)
 	GameColors.style_button(replay_game_button)
-	replay_game_button.pressed.connect(start_game)
+	replay_game_button.pressed.connect(start_learning)
 	end_panel.add_child(replay_game_button)
 
+	game_ui.hide()
 	end_panel.hide()
+	study_panel.hide()
 
 
 func make_label(content: String, font_size: int, chinese := false) -> Label:
@@ -206,9 +264,50 @@ func make_label(content: String, font_size: int, chinese := false) -> Label:
 	label.text = content
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", GameColors.TEXT_PRIMARY)
-	#if chinese:
 	label.add_theme_font_override("font", CHINESE_FONT)
 	return label
+
+
+# LEARNING PHASE
+
+func start_learning():
+	study_index = 0
+	meaning_revealed = false
+	game_ui.hide()
+	end_panel.hide()
+	study_panel.show()
+	show_study_word()
+
+
+func show_study_word():
+	var action = actions[study_index]
+	study_hanzi.text = action["hanzi"]
+	study_meaning.text = ""
+	study_example.text = ""
+	study_button.text = "Reveal Meaning"
+	meaning_revealed = false
+
+
+func _on_study_button_pressed():
+	var action = actions[study_index]
+
+	if not meaning_revealed:
+		study_meaning.text = "%s  %s — %s" % [
+			action["emoji"], action["pinyin"], action["meaning"]
+		]
+		study_example.text = "%s\n%s" % [
+			action["example"], action["translation"]
+		]
+		study_button.text = "Next Word →"
+		meaning_revealed = true
+	else:
+		study_index += 1
+
+		if study_index >= actions.size():
+			study_panel.hide()
+			start_game()
+		else:
+			show_study_word()
 
 
 # GAME FLOW
@@ -218,8 +317,9 @@ func start_game():
 	lives = STARTING_LIVES
 	round_number = 0
 	sequence.clear()
-	game_ui.show()
+	study_panel.hide()
 	end_panel.hide()
+	game_ui.show()
 	update_status()
 	start_next_round()
 
@@ -230,12 +330,13 @@ func start_next_round():
 		return
 
 	round_number += 1
+
 	var previous_id = ""
 	if not sequence.is_empty():
 		previous_id = sequence[-1]
 
 	var next_action = actions.pick_random()
-	while next_action["id"] == previous_id:
+	while next_action["id"] == previous_id and actions.size() > 1:
 		next_action = actions.pick_random()
 
 	sequence.append(next_action["id"])
@@ -247,9 +348,11 @@ func start_next_round():
 func update_status():
 	progress_label.text = "Round %d / %d" % [round_number, TOTAL_ROUNDS]
 	score_label.text = "⭐ %d" % score
+
 	var hearts = ""
 	for i in range(lives):
 		hearts += "❤️ "
+
 	lives_label.text = hearts if lives > 0 else "No lives"
 
 
@@ -262,20 +365,18 @@ func play_sequence():
 	replay_button.disabled = true
 	set_buttons_enabled(false)
 
-	prompt_label.text = "Memorize the sequence..."
+	prompt_label.text = "Memorize the Chinese sequence..."
+	stage_icon.text = ""
 	stage_detail.text = "WATCH CAREFULLY"
 
-	for id in sequence:
-		var action = actions_by_id[id]
-		stage_icon.text = action["emoji"]
+	for i in range(sequence.size()):
+		var action = actions_by_id[sequence[i]]
 		stage_hanzi.text = action["hanzi"]
-		stage_detail.text = "%d / %d" % [sequence.find(id) + 1, sequence.size()]
-		await get_tree().create_timer(0.75).timeout
-		stage_icon.text = ""
+		stage_detail.text = "%d / %d" % [i + 1, sequence.size()]
+		await get_tree().create_timer(WORD_TIME).timeout
 		stage_hanzi.text = "..."
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(GAP_TIME).timeout
 
-	stage_icon.text = "🎮"
 	stage_hanzi.text = "你的回合！"
 	stage_detail.text = "YOUR TURN"
 	prompt_label.text = "Repeat the actions in the correct order!"
@@ -298,7 +399,6 @@ func _on_action_pressed(id: String):
 	if id == sequence[input_step]:
 		input_step += 1
 		var action = actions_by_id[id]
-		stage_icon.text = action["emoji"]
 		stage_hanzi.text = action["hanzi"]
 		stage_detail.text = "%d / %d correct" % [input_step, sequence.size()]
 		feedback_label.text = "✓ Good job!"
@@ -317,24 +417,23 @@ func wrong_action(id: String):
 	replay_button.disabled = true
 
 	var action = actions_by_id[id]
-	stage_icon.text = "❌"
-	stage_hanzi.text = action["hanzi"]
+	stage_hanzi.text = "❌ " + action["hanzi"]
 	stage_detail.text = action["pinyin"]
-	feedback_label.text = "Not quite! %s means %s. Watch again!" % [
+	feedback_label.text = "%s means %s. Watch the sequence again!" % [
 		action["hanzi"], action["meaning"]
 	]
 	feedback_label.add_theme_color_override("font_color", GameColors.INCORRECT_TEXT)
 	update_status()
 
+	await get_tree().create_timer(1.8).timeout
+
 	if lives <= 0:
-		await get_tree().create_timer(1.0).timeout
 		finish_game()
 	else:
-		await get_tree().create_timer(1.0).timeout
 		play_sequence()
 
 
-# LEARNING FEEDBACK
+# ROUND FEEDBACK
 
 func round_complete():
 	accepting_input = false
@@ -344,16 +443,14 @@ func round_complete():
 	score += 10
 	update_status()
 
-	stage_icon.text = "🎉"
 	stage_hanzi.text = "很好！"
 	stage_detail.text = "SEQUENCE COMPLETE"
 
 	var lines = []
 	for id in sequence:
 		var action = actions_by_id[id]
-		lines.append("%s %s (%s) — %s" % [
-			action["emoji"], action["hanzi"],
-			action["pinyin"], action["meaning"]
+		lines.append("%s (%s) — %s" % [
+			action["hanzi"], action["pinyin"], action["meaning"]
 		])
 
 	feedback_label.text = "Correct! +10 points\n" + "\n".join(lines)
